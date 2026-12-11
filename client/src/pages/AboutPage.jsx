@@ -23,7 +23,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-20">
       <SeoHead
         title="About Us"
-        description="Learn about Arastu Law LLP at Patiala House Courts, New Delhi — offering consulting, litigation, arbitration & mediation, and regulatory compliance services."
+        description="Learn about Arastu Law LLP at Patiala House Courts, New Delhi  offering consulting, litigation, arbitration & mediation, and regulatory compliance services."
         keywords={SEO_KEYWORDS.about}
         canonicalPath="/about"
         structuredData={{

@@ -32,7 +32,7 @@ export default function InternshipPage() {
           '@graph': [
             {
               '@type': 'WebPage',
-              name: 'Online Research Internship Programme — Arastu Law',
+              name: 'Online Research Internship Programme  Arastu Law',
               description:
                 'Remote 1–3 month legal research internship programme inviting law students and graduates across India.',
             },

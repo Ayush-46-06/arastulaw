@@ -14,7 +14,7 @@ export default function Footer({ onOpenDisclaimer }) {
             <div className="flex items-center gap-4">
               <img
                 src="/arastu-logo.jpg"
-                alt="Arastu Legal Consulting — Advocates & Solicitors"
+                alt="Arastu Legal Consulting  Advocates & Solicitors"
                 className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-xs object-contain"
               />
               <div>

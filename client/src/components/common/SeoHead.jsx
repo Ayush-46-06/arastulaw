@@ -57,7 +57,7 @@ export default function SeoHead({
 }) {
   const fullTitle = title
     ? `${title} | ${SITE_CONFIG.firmName}`
-    : `${SITE_CONFIG.firmName} — One Stop Boutique Law Firm in New Delhi`;
+    : `${SITE_CONFIG.firmName}  One Stop Boutique Law Firm in New Delhi`;
   const finalDescription =
     description ||
     'Arastu Law is a New Delhi boutique law firm advising on corporate law, IBC insolvency, IPR, arbitration, litigation, and regulatory compliances.';
