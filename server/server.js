@@ -80,6 +80,17 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(sanitizeMongoInput);
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
+// Ensure DB connection is ready on serverless platforms (e.g. Vercel)
+app.use(async (req, _res, next) => {
+  if (req.path === '/robots.txt') return next();
+  try {
+    await connectDatabase();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.use('/', seoRoutes);
 
 app.get('/api/health', (_req, res) => {
@@ -123,7 +134,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err.message);
-  process.exit(1);
-});
+if (process.env.VERCEL !== '1') {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err.message);
+    process.exit(1);
+  });
+}
+
+export default app;
