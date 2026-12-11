@@ -8,6 +8,11 @@ function dynamicSitemapPlugin() {
   return {
     name: 'arastu-dynamic-sitemap',
     async writeBundle(options) {
+      // On Vercel, /sitemap.xml is routed dynamically to the Express service
+      if (process.env.VERCEL === '1') {
+        return;
+      }
+
       const outDir = options.dir || 'dist';
       const siteUrl = (process.env.VITE_SITE_URL || 'https://arastulaw.com').replace(/\/+$/, '');
       const apiBase = (process.env.VITE_API_URL || 'http://127.0.0.1:5001/api').replace(/\/+$/, '');
@@ -24,11 +29,6 @@ function dynamicSitemapPlugin() {
         }
       } catch {
         // Fallback when backend is offline during build
-      }
-
-      // On Vercel, /sitemap.xml is routed dynamically to the Express serverless function
-      if (process.env.VERCEL === '1') {
-        return;
       }
 
       const today = new Date().toISOString();
