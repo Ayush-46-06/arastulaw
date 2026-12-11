@@ -26,6 +26,11 @@ function dynamicSitemapPlugin() {
         // Fallback when backend is offline during build
       }
 
+      // On Vercel, /sitemap.xml is routed dynamically to the Express serverless function
+      if (process.env.VERCEL === '1') {
+        return;
+      }
+
       const today = new Date().toISOString();
       const routes = [
         { path: '/', priority: '1.0', changefreq: 'weekly' },

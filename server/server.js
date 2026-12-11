@@ -25,13 +25,23 @@ import { notFoundHandler, errorHandler } from './middleware/errorMiddleware.js';
 const app = express();
 const PORT = process.env.PORT || 5001;
 
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 configureCloudinary();
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set(
+  [
+    ...(process.env.CLIENT_URL || 'http://localhost:5173').split(','),
+    process.env.SITE_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : null,
+  ]
+    .filter(Boolean)
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
 
 app.use(
   helmet({
@@ -54,7 +64,8 @@ app.use(
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const normalized = origin ? origin.replace(/\/+$/, '') : '';
+      if (!origin || allowedOrigins.has(normalized)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -111,6 +122,7 @@ app.use('/api/contact', contactRoutes);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDistDir = path.resolve(__dirname, '../client/dist');
 if (
+  process.env.VERCEL !== '1' &&
   (process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true') &&
   fs.existsSync(clientDistDir)
 ) {
