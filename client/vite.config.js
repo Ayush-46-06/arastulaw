@@ -38,6 +38,7 @@ function dynamicSitemapPlugin() {
         { path: '/blog', priority: '0.9', changefreq: 'daily' },
         { path: '/internship', priority: '0.8', changefreq: 'monthly' },
         { path: '/contact', priority: '0.7', changefreq: 'monthly' },
+        { path: '/privacy-policy', priority: '0.4', changefreq: 'yearly' },
       ];
       const urlNodes = routes
         .map(

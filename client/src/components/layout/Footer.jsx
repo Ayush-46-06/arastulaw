@@ -111,13 +111,21 @@ export default function Footer({ onOpenDisclaimer }) {
           <p>
             &copy; {year} {SITE_CONFIG.legalName}. All rights reserved.
           </p>
-          <button
-            type="button"
-            onClick={onOpenDisclaimer}
-            className="hover:text-[#1B2B48] underline underline-offset-4 cursor-pointer"
-          >
-            Bar Council Disclaimer
-          </button>
+          <div className="flex items-center gap-5">
+            <Link
+              to="/privacy-policy"
+              className="hover:text-[#1B2B48] underline underline-offset-4"
+            >
+              Privacy Policy
+            </Link>
+            <button
+              type="button"
+              onClick={onOpenDisclaimer}
+              className="hover:text-[#1B2B48] underline underline-offset-4 cursor-pointer"
+            >
+              Bar Council Disclaimer
+            </button>
+          </div>
         </div>
       </div>
     </footer>

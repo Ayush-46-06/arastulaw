@@ -14,6 +14,7 @@ import BlogListPage from './pages/BlogListPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import InternshipPage from './pages/InternshipPage';
 import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import BlogEditorPage from './pages/admin/BlogEditorPage';
@@ -84,6 +85,7 @@ export default function App() {
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
               <Route path="/internship" element={<InternshipPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
 
               <Route path="/admin/login" element={<AdminLoginPage />} />
               <Route

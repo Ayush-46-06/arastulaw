@@ -48,6 +48,7 @@ const handleSitemap = asyncHandler(async (req, res) => {
     { loc: '/blog', priority: '0.9', changefreq: 'daily' },
     { loc: '/internship', priority: '0.8', changefreq: 'monthly' },
     { loc: '/contact', priority: '0.7', changefreq: 'monthly' },
+    { loc: '/privacy-policy', priority: '0.4', changefreq: 'yearly' },
   ];
 
   const blogs = await Blog.find({ status: 'published' })
